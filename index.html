@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ophély Rinaldo, Social Content Manager</title>
+  <meta name="description" content="Portfolio d'Ophély Rinaldo, Social Content Manager.">
+  <meta name="theme-color" content="#07070a">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <!-- Scène WebGL (particules) : fixe, derrière tout le contenu -->
+  <div id="stage" class="stage" aria-hidden="true"></div>
+
+  <div data-scroller>
+    <main>
+      <!-- ============ LANDING ============ -->
+      <section class="hero" id="accueil">
+        <div class="hero-sticky">
+          <h1 class="hero-name">Ophély Rinaldo</h1>
+          <p class="hero-role">Social Content Manager</p>
+          <p class="hero-scroll">Défiler</p>
+        </div>
+      </section>
+
+      <!-- ============ 01 · SHADGHOST ============ -->
+      <section class="chapter" data-chapter="shadghost" id="shadghost"
+               data-theme="0" data-num="01" data-name="ShadGhost" data-color="#d6f24a">
+        <div class="chapter-sticky">
+          <div class="chapter-text" data-testid="chapter-text">
+            <p class="chapter-num" style="color:#d6f24a">01</p>
+            <h2 class="chapter-title">ShadGhost</h2>
+            <p class="chapter-line">Accompagnement d'artiste émergent rap sur son personal branding.</p>
+            <div class="chapter-actions">
+              <span class="chapter-status"><span class="status-dot" style="background:#d6f24a"></span>Personal branding</span>
+            </div>
+          </div>
+
+          <div class="carousel" data-testid="carousel">
+            <div class="carousel-tilt">
+              <div class="carousel-anchor">
+                <img class="card" src="media/shadghost/img-2008.jpg" alt="" draggable="false"
+                     data-ar="0.512" data-title="Feed Instagram"
+                     data-text="Une grille pensée comme une identité visuelle : noir &amp; blanc, bandana, logo.">
+                <img class="card" src="media/shadghost/img-3055.jpg" alt="" draggable="false"
+                     data-ar="0.508" data-title="Planification"
+                     data-text="Le feed préparé en amont pour annoncer chaque sortie, jusqu'au single « Jamais ».">
+                <img class="card" src="media/shadghost/img-9340.jpg" alt="" draggable="false"
+                     data-ar="0.46" data-title="Logo"
+                     data-text="Une signature graphique déclinée sur chaque prise de parole.">
+                <video class="card" src="media/shadghost/shadghost-video.mp4" poster="media/shadghost/shadghost-video-poster.jpg"
+                       muted loop playsinline preload="auto" disablepictureinpicture
+                       data-ar="0.646" data-title="Contenu vidéo"
+                       data-text="Des formats courts tournés dans Paris pour faire vivre l'univers de l'artiste."></video>
+              </div>
+            </div>
+            <div class="carousel-caption" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 · MAGIC GARDEN x ON LOCATION ============ -->
+      <section class="chapter chapter--long" data-chapter="magic-garden" id="magic-garden"
+               data-theme="1" data-num="02" data-name="Magic Garden x On Location JO2024" data-color="#5cc0af">
+        <div class="chapter-sticky">
+          <div class="chapter-text" data-testid="chapter-text">
+            <p class="chapter-num" style="color:#5cc0af">02</p>
+            <h2 class="chapter-title chapter-title--long">Magic Garden x On Location JO2024</h2>
+            <p class="chapter-line">Activation de marque avec On Location, marque américaine, à l'occasion des JO de Paris 2024.</p>
+            <div class="chapter-actions">
+              <span class="chapter-status"><span class="status-dot" style="background:#5cc0af"></span>Activation de marque</span>
+            </div>
+          </div>
+
+          <div class="carousel" data-testid="carousel">
+            <div class="carousel-tilt">
+              <div class="carousel-anchor">
+                <img class="card" src="media/onlocation/clubhouse-1.jpg" alt="" draggable="false"
+                     data-ar="1.5" data-title="Club House 24"
+                     data-text="Le site d'hospitalité officiel des Jeux, installé au Palais de Tokyo.">
+                <img class="card" src="media/onlocation/img-1568.jpg" alt="" draggable="false"
+                     data-ar="0.486" data-title="Annonce Instagram"
+                     data-text="15 000 m², +144 000 billets vendus : le récap de l'activation sur Instagram.">
+                <img class="card" src="media/onlocation/clubhouse-9.jpg" alt="" draggable="false"
+                     data-ar="1.5" data-title="Démos sportives"
+                     data-text="Plus de 100 expériences et démonstrations en live, face à la Tour Eiffel.">
+                <video class="card" src="media/onlocation/clubhouse-foule.mp4" poster="media/onlocation/clubhouse-foule-poster.jpg"
+                       muted loop playsinline preload="metadata" disablepictureinpicture
+                       data-ar="1.778" data-title="Fan zone"
+                       data-text="Une fan zone avec vue sur la Tour Eiffel pendant toute la durée des Jeux."></video>
+                <img class="card" src="media/onlocation/img-1567.jpg" alt="" draggable="false"
+                     data-ar="0.49" data-title="Contenu social"
+                     data-text="Le CLUBHOUSE 24 raconté en carrousel sur le compte de l'agence.">
+                <video class="card" src="media/onlocation/course-chateau.mp4" poster="media/onlocation/course-chateau-poster.jpg"
+                       muted loop playsinline preload="metadata" disablepictureinpicture
+                       data-ar="0.5625" data-title="Activation terrain"
+                       data-text="Des moments captés sur le vif, pensés pour les formats verticaux."></video>
+                <video class="card" src="media/onlocation/course-ville.mp4" poster="media/onlocation/course-ville-poster.jpg"
+                       muted loop playsinline preload="metadata" disablepictureinpicture
+                       data-ar="0.5625" data-title="Course urbaine"
+                       data-text="Une activation running relayée en vidéo sur les réseaux de l'agence."></video>
+                <img class="card" src="media/onlocation/img-4687.jpg" alt="" draggable="false"
+                     data-ar="0.512" data-title="LinkedIn"
+                     data-text="Fashion on YouTube : masterclass et soirée avec YouTube Shorts, racontées sur LinkedIn.">
+                <img class="card" src="media/onlocation/img-4688.jpg" alt="" draggable="false"
+                     data-ar="0.512" data-title="Instagram"
+                     data-text="Le même événement décliné en carrousel Instagram.">
+              </div>
+            </div>
+            <div class="carousel-caption" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FIN · CONTACT ============ -->
+      <section class="outro" id="contact">
+        <div class="outro-theme" data-theme-trigger="2" aria-hidden="true"></div>
+        <h2 class="outro-title">Un personal branding pour construire une communauté qui vous ressemble.</h2>
+        <p class="outro-text">Stratégie éditoriale, création de contenus et activations de marque : je fais grandir des communautés autour d'identités fortes.</p>
+        <div class="outro-actions">
+          <a href="mailto:rinaldo.ophely@gmail.com" class="btn-mail">rinaldo.ophely@gmail.com</a>
+          <a href="media/cv-ophely-rinaldo.pdf" class="btn-cv" download="CV Ophély Rinaldo.pdf">Télécharger le CV</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ PILULE DE NAVIGATION ============ -->
+    <nav class="pill-nav" aria-label="Navigation">
+      <div class="pill-menu" id="pill-menu" hidden>
+        <div class="pill-menu-top">
+          <a href="#accueil" data-goto="accueil">Accueil</a>
+          <a href="#contact" data-goto="contact">Contact</a>
+        </div>
+        <p class="pill-menu-label">Projets</p>
+        <a class="pill-menu-project" href="#shadghost" data-goto="shadghost"><span class="pill-dot" style="background:#d6f24a"></span>01 · ShadGhost</a>
+        <a class="pill-menu-project" href="#magic-garden" data-goto="magic-garden"><span class="pill-dot" style="background:#5cc0af"></span>02 · Magic Garden x On Location JO2024</a>
+      </div>
+      <button class="pill-button" type="button" aria-expanded="false" aria-controls="pill-menu" aria-label="Ophély Rinaldo · Menu">
+        <span class="pill-label" data-testid="pill-label">Ophély Rinaldo</span>
+        <span class="pill-icon" aria-hidden="true">≡</span>
+      </button>
+    </nav>
+  </div>
+</body>
+</html>
