@@ -1,0 +1,433 @@
+/* =========================================================
+   Portfolio · Ophély Rinaldo
+   Reprise de la mise en page et des animations de référence
+   ========================================================= */
+
+:root {
+  --bg: #07070a;
+  --fg: #f4f4f5;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  color: var(--fg);
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+h1, h2, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img, video { display: block; max-width: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+
+/* Lenis (défilement doux) */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+::selection { background: rgba(255, 255, 255, .2); }
+
+/* ---------- Scène WebGL ---------- */
+.stage {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: -10;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+  animation: stage-in .9s ease-out;
+}
+.stage canvas { display: block; width: 100%; height: 100%; }
+
+@keyframes stage-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes caption-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Landing ---------- */
+.hero { position: relative; height: 160vh; }
+
+.hero-sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.hero-name {
+  font-size: 3.75rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, .6);
+}
+
+.hero-role {
+  margin-top: .75rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  letter-spacing: .025em;
+  color: rgba(255, 255, 255, .85);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .9);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 6rem;
+  font-size: .75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: .3em;
+  color: rgba(255, 255, 255, .5);
+}
+
+/* ---------- Chapitres (projets) ---------- */
+.chapter {
+  position: relative;
+  height: 260vh;
+  overflow-x: clip;
+}
+.chapter--long { height: 370vh; }
+
+.chapter-sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100svh;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2.5rem 1.5rem 4.75rem;
+}
+
+.chapter-text { max-width: 36rem; will-change: transform; }
+
+.chapter-num {
+  font-family: var(--font-mono);
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+.chapter-title {
+  margin-top: .25rem;
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.chapter-line {
+  margin-top: .75rem;
+  max-width: 28rem;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .75);
+}
+
+.chapter-actions {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+
+.chapter-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  color: rgba(255, 255, 255, .5);
+}
+.status-dot { width: .375rem; height: .375rem; border-radius: 9999px; }
+
+/* ---------- Carrousel 3D ---------- */
+.carousel {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1600px;
+}
+
+.carousel-tilt {
+  position: relative;
+  min-height: 0;
+  flex: 1 1 0%;
+  max-height: 46svh;
+  transition: transform .5s ease-out;
+  transform-style: preserve-3d;
+}
+
+.carousel-anchor {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 0.5 / 1;
+  transform-style: preserve-3d;
+}
+
+.card {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, .15);
+  object-fit: cover;
+  box-shadow: 0 40px 120px -20px rgba(0, 0, 0, .9);
+  opacity: 0;
+  background: #0c0c10;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform, opacity;
+}
+.card.is-land { border-radius: 1rem; }
+
+.carousel-caption {
+  position: relative;
+  z-index: 200;
+  margin-top: .75rem;
+  height: 4.75rem;
+  flex-shrink: 0;
+  text-align: center;
+  opacity: 0;
+}
+.caption-inner { animation: caption-in .45s ease-out; }
+.caption-meta {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  line-height: 1rem;
+  color: rgba(255, 255, 255, .45);
+}
+.caption-sep { margin: 0 .5rem; color: rgba(255, 255, 255, .25); }
+.caption-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+}
+.sound-toggle {
+  display: inline-flex;
+  height: 1.5rem;
+  align-items: center;
+  gap: .375rem;
+  margin-left: .625rem;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 9999px;
+  padding: 0 .625rem;
+  font-family: var(--font-sans);
+  font-size: .75rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, .85);
+  vertical-align: middle;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.sound-toggle:hover { background: rgba(255, 255, 255, .1); }
+.sound-toggle[data-state="off"] { border-color: rgba(255, 255, 255, .45); color: #fff; }
+.sound-toggle svg { flex-shrink: 0; }
+
+.caption-text {
+  margin: .375rem auto 0;
+  max-width: 20rem;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  color: rgba(255, 255, 255, .65);
+}
+
+/* ---------- Fin / contact ---------- */
+.outro {
+  position: relative;
+  margin: 0 auto;
+  max-width: 56rem;
+  padding: 4rem 1.5rem 10rem;
+  text-align: center;
+}
+.outro-theme { pointer-events: none; position: absolute; inset: 0; }
+
+.outro-title {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.outro-text {
+  margin: 2rem auto 0;
+  max-width: 42rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: rgba(255, 255, 255, .7);
+}
+
+.outro-actions {
+  margin-top: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btn-mail {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 9999px;
+  background: #fff;
+  padding: 0 1.5rem;
+  font-weight: 500;
+  color: #000;
+}
+
+.btn-cv {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  padding: 0 1.5rem;
+}
+
+/* ---------- Pilule de navigation ---------- */
+.pill-nav {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.pill-button {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .75rem;
+  border-radius: 9999px;
+  background: #fff;
+  padding: 0 1.25rem;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: #000;
+  white-space: nowrap;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .4), 0 4px 6px -4px rgba(0, 0, 0, .4);
+}
+.pill-icon { font-size: 1rem; line-height: 1; }
+
+.pill-menu {
+  margin-bottom: .5rem;
+  min-width: 14rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, .1);
+  background: rgba(0, 0, 0, .6);
+  padding: .5rem;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+.pill-menu[hidden] { display: none; }
+
+.pill-menu-top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+  padding-bottom: .5rem;
+}
+.pill-menu-top a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: .75rem;
+  background: rgba(255, 255, 255, .05);
+  padding: 0 .75rem;
+}
+.pill-menu-top a:hover { background: rgba(255, 255, 255, .1); }
+
+.pill-menu-label {
+  padding: .5rem .75rem .25rem;
+  font-size: .75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  color: rgba(255, 255, 255, .4);
+}
+
+.pill-menu-project {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .75rem;
+  border-radius: .75rem;
+  padding: 0 .75rem;
+}
+.pill-menu-project:hover { background: rgba(255, 255, 255, .1); }
+.pill-dot { width: .5rem; height: .5rem; flex-shrink: 0; border-radius: 9999px; }
+
+/* ---------- Desktop ---------- */
+@media (min-width: 768px) {
+  .hero-name { font-size: min(8rem, 10.5vw); }
+  .hero-role { font-size: 1.5rem; line-height: 2rem; }
+
+  .chapter { height: 340vh; }
+  .chapter--long { height: 480vh; }
+
+  .chapter-sticky {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 4rem;
+  }
+
+  .chapter-title { margin-top: .5rem; font-size: 6rem; }
+  .chapter-title--long { font-size: clamp(2.6rem, 5.4vw, 5.5rem); }
+  .chapter-line { margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.75rem; }
+  .chapter-actions { margin-top: 2rem; }
+
+  .carousel { flex: none; }
+  .carousel-tilt { height: 64svh; max-height: none; flex: none; }
+  .carousel-caption { margin-top: 1.75rem; height: 5.25rem; }
+  .caption-text { max-width: 24rem; font-size: 1rem; line-height: 1.5rem; }
+
+  .outro { padding: 14rem 1.5rem 10rem; }
+  /* Phrase plus longue que l'original : taille adaptée pour laisser la place au nom en particules */
+  .outro-title { font-size: clamp(2.75rem, 5vw, 4rem); line-height: 1.05; }
+  .outro-text { font-size: 1.25rem; line-height: 1.75rem; }
+}
+
+@media (max-width: 767px) and (max-height: 640px) {
+  .chapter-line { font-size: 14px; }
+}
+
+/* ---------- Mouvement réduit : version statique ---------- */
+html.is-static .stage { display: none; }
+html.is-static .hero { height: 100svh; }
+html.is-static .chapter, html.is-static .chapter--long { height: auto; }
+html.is-static .chapter-sticky { position: relative; min-height: 100svh; }
+html.is-static .card { opacity: 1; }
+html.is-static .carousel-caption { display: none; }
