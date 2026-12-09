@@ -118,7 +118,7 @@ html.lenis, html.lenis body { height: auto; }
   padding: 2.5rem 1.5rem 4.75rem;
 }
 
-.chapter-text { max-width: 36rem; will-change: transform; }
+.chapter-text { max-width: 36rem; will-change: transform; container-type: inline-size; }
 
 .chapter-num {
   font-family: var(--font-mono);
@@ -133,6 +133,28 @@ html.lenis, html.lenis body { height: auto; }
   line-height: 1.05;
   letter-spacing: -0.04em;
 }
+
+/* Signature en photo de profil ronde, façon chaîne YouTube */
+.chapter-title--avatar { display: flex; align-items: center; gap: .22em; }
+.chapter-avatar {
+  flex: none;
+  width: .92em;
+  height: .92em;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #000;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .18), 0 10px 30px -8px rgba(0, 0, 0, .8);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* Logo d'agence sur fond blanc, avec une petite marge autour de son cercle */
+.chapter-avatar--logo { background: #fff; padding: .06em; object-fit: contain; }
+/* Titre long : taille calée sur la largeur du bloc de texte, pour tenir sur deux lignes
+   (« Clubhouse 24 » / « par Magic Garden ») à côté de l'avatar */
+.chapter-title--long { font-size: min(2.6rem, 10.6cqi); }
+/* Titre sur plusieurs lignes : l'avatar reste à côté de la première ligne */
+.chapter-title--long.chapter-title--avatar { align-items: flex-start; }
+.chapter-title--long .chapter-avatar { margin-top: .065em; }
 
 .chapter-line {
   margin-top: .75rem;
@@ -251,6 +273,7 @@ html.lenis, html.lenis body { height: auto; }
   font-size: .875rem;
   line-height: 1.25rem;
   color: rgba(255, 255, 255, .65);
+  text-wrap: pretty; /* évite un mot seul sur la dernière ligne */
 }
 
 /* ---------- Fin / contact ---------- */
@@ -405,14 +428,15 @@ html.lenis, html.lenis body { height: auto; }
   }
 
   .chapter-title { margin-top: .5rem; font-size: 6rem; }
-  .chapter-title--long { font-size: clamp(2.6rem, 5.4vw, 5.5rem); }
+  .chapter-title--long { font-size: clamp(2.6rem, 5.4vw, 5.5rem); font-size: min(5.5rem, 10.6cqi); }
   .chapter-line { margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.75rem; }
   .chapter-actions { margin-top: 2rem; }
 
   .carousel { flex: none; }
-  .carousel-tilt { height: 64svh; max-height: none; flex: none; }
+  /* Moins haut si la légende est longue ou l'écran court, pour garder la légende au-dessus de la pilule */
+  .carousel-tilt { height: min(64svh, calc(100svh - 11.25rem - var(--caption-h, 5.25rem))); max-height: none; flex: none; }
   .carousel-caption { margin-top: 1.75rem; height: 5.25rem; }
-  .caption-text { max-width: 24rem; font-size: 1rem; line-height: 1.5rem; }
+  .caption-text { max-width: 30rem; font-size: 1rem; line-height: 1.5rem; }
 
   .outro { padding: 14rem 1.5rem 10rem; }
   /* Phrase plus longue que l'original : taille adaptée pour laisser la place au nom en particules */
@@ -422,6 +446,42 @@ html.lenis, html.lenis body { height: auto; }
 
 @media (max-width: 767px) and (max-height: 640px) {
   .chapter-line { font-size: 14px; }
+}
+
+/* Mobile : légende sur 2 lignes, dépliable avec « Lire la suite » (le carrousel garde sa place) */
+.caption-more { display: none; }
+@media (max-width: 767px) {
+  .carousel-caption { align-self: stretch; }
+  .caption-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  .caption-more {
+    display: inline-block;
+    margin-top: .25rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: .75rem;
+    line-height: 1.25rem;
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .caption-inner.is-open {
+    position: absolute;
+    left: -1.5rem;
+    right: -1.5rem;
+    bottom: 0;
+    padding: 2.5rem 1.5rem 0;
+    background: linear-gradient(to bottom, transparent, var(--bg) 2.5rem);
+  }
+  .caption-inner.is-open .caption-text { display: block; overflow: visible; }
 }
 
 /* ---------- Mouvement réduit : version statique ---------- */
