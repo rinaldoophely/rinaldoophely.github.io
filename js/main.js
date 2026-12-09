@@ -130,7 +130,8 @@ const chapters = [...document.querySelectorAll('[data-chapter]')].map((section, 
   };
 });
 
-// Taille de chaque carte : portrait = hauteur du carrousel, paysage = plus large et moins haut
+// Taille de chaque carte : portrait = hauteur du carrousel, paysage = plus large et moins haut,
+// carré = même gabarit que le paysage (sinon il serait aussi large que haut, soit deux fois une carte portrait)
 function layoutCards(ch) {
   const H = ch.anchor.clientHeight, W = ch.anchor.clientWidth;
   if (!H || !W) return;
@@ -138,7 +139,7 @@ function layoutCards(ch) {
   const maxLand = isDesktop() ? Math.min(innerWidth * 0.5, (col ? col.clientWidth : innerWidth) * 0.9) : innerWidth * 0.88;
   ch.items.forEach(it => {
     let w, h;
-    if (it.ar > 1) {
+    if (it.ar >= 1) {
       w = Math.min(H * 0.72 * it.ar, maxLand);
       h = w / it.ar;
       it.el.classList.add('is-land');
@@ -225,10 +226,10 @@ document.addEventListener('click', e => {
   refreshAudio();
 });
 
-function renderCaption(ch, i) {
+// Contenu d'une légende : compteur, titre, bouton son (vidéos) et texte
+function buildCaption(ch, i) {
   const it = ch.items[clamp(i, 0, ch.items.length - 1)];
   const pad = n => String(n).padStart(2, '0');
-  ch.caption.innerHTML = '';
   const inner = document.createElement('div');
   inner.className = 'caption-inner';
   inner.innerHTML = `
@@ -236,8 +237,58 @@ function renderCaption(ch, i) {
     <p class="caption-text"></p>`;
   inner.querySelector('.caption-title').textContent = it.title;
   inner.querySelector('.caption-text').textContent = it.text;
+  return inner;
+}
+
+// Mobile : la légende est limitée à 2 lignes en CSS ; si le texte est coupé, bouton « Lire la suite »
+// qui la déplie par-dessus le bas du carrousel
+function addMoreToggle(inner) {
+  const t = inner.querySelector('.caption-text');
+  if (t.scrollHeight <= t.clientHeight + 1) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'caption-more';
+  btn.textContent = 'Lire la suite';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', () => {
+    const open = inner.classList.toggle('is-open');
+    btn.textContent = open ? 'Réduire' : 'Lire la suite';
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  inner.appendChild(btn);
+}
+
+function renderCaption(ch, i) {
+  ch.caption.innerHTML = '';
+  const inner = buildCaption(ch, i);
   ch.caption.appendChild(inner);
-  if (it.isVideo) updateSoundButtons();
+  addMoreToggle(inner);
+  if (ch.items[clamp(i, 0, ch.items.length - 1)].isVideo) updateSoundButtons();
+}
+
+// Hauteur de la légende : celle prévue en CSS, ou plus si une légende du chapitre est plus longue
+// (sinon la fin du texte passerait sous la pilule de navigation). Le carrousel se réduit d'autant.
+function sizeCaption(ch) {
+  const cap = ch.caption, col = cap.parentElement;
+  cap.style.height = '';
+  const base = cap.clientHeight;
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none';
+  col.appendChild(probe);
+  let tallest = 0;
+  ch.items.forEach((it, i) => {
+    const inner = buildCaption(ch, i);
+    inner.style.animation = 'none';
+    const btn = inner.querySelector('[data-sound]');
+    if (btn) { btn.removeAttribute('data-sound'); btn.innerHTML = `${ICON_SOUND_OFF}<span>Activer le son</span>`; }
+    probe.replaceChildren(inner);
+    addMoreToggle(inner);
+    tallest = Math.max(tallest, probe.offsetHeight);
+  });
+  probe.remove();
+  const h = Math.max(base, Math.ceil(tallest));
+  cap.style.height = `${h}px`;
+  ch.section.style.setProperty('--caption-h', `${h}px`);
 }
 
 function applyCards(ch, t, vis) {
@@ -246,7 +297,7 @@ function applyCards(ch, t, vis) {
   ch.lastVis = vis;
   ch.items.forEach((it, i) => {
     const p = cardPose(i, t);
-    const xf = it.ar > 1 ? 0.55 : 1;
+    const xf = it.ar > 1 ? 0.55 : it.ar === 1 ? 0.75 : 1;
     it.el.style.transform = `translate3d(${p.x * xf}%, 0px, ${p.z}px) rotateY(${p.rotateY}deg) scale(${p.scale})`;
     const o = p.opacity * vis;
     it.el.style.opacity = String(o);
@@ -793,7 +844,7 @@ function buildRing(text, fontFamily) {
 
 // Nuage de points qui reproduit une capture (arrivée / sortie d'un chapitre)
 function createCloud({ source, ar, tint, fromSphere, lite }) {
-  const cols = Math.round((lite ? 34 : 60) * (ar > 1 ? 1.6 : 1));
+  const cols = Math.round((lite ? 34 : 60) * (ar >= 1 ? 1.6 : 1));
   const ratio = 1 / ar;
   const rows = Math.round(cols * ratio);
   const n = cols * rows;
@@ -1109,10 +1160,12 @@ function boot() {
     return;
   }
 
-  chapters.forEach(layoutCards);
+  const relayout = () => { chapters.forEach(ch => { sizeCaption(ch); layoutCards(ch); ch.lastT = null; }); driveCarousels(stage); };
+  chapters.forEach(ch => { sizeCaption(ch); layoutCards(ch); });
   subscribers.add(driveCarousels);
   driveCarousels(stage);
-  addEventListener('resize', () => { chapters.forEach(ch => { layoutCards(ch); ch.lastT = null; }); driveCarousels(stage); });
+  addEventListener('resize', relayout);
+  if (document.fonts) document.fonts.ready.then(relayout);
 
   initScroll();
   initStage().then(ok => {
